@@ -1,0 +1,200 @@
+@import "_color-palette_LCH.css";
+
+:root {
+    --content-max-w: 1620px;
+
+    --radi-xs: 4px;
+    --radi-sm: 6px;
+    --radi-md: 12px;
+    --radi-round: 50%;
+
+    --font-size-h1: 3.25rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 1.875rem;
+    --font-size-h4: 1.25rem;
+    --font-size-h5: 1rem;
+    --font-size-h6: 0.875rem;
+
+    --transition-duration-base: 0.16s;
+    --transition-timing-function-base: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+
+    --button-font: var(--theme-fonts-monospace);
+    --button-transition-duration: var(--transition-duration-base);
+    --button-transition-timing: var(--transition-timing-function-base);
+}
+[data-theme="light"] {
+    --primary: var(--main-5);
+    --accent: var(--accent-5);
+    --background: var(--grey-1);
+    --foreground: var(--white);
+    --surface-0: oklch(0.96 0.005 270);
+    --surface-1: oklch(0.999 0 0);
+    --surface-2: oklch(0.99 0 0 / 85%);
+
+    --color-text: var(--neutral-8);
+    --color-headline: var(--neutral-7);
+    --color-border: var(--main-5);
+    --color-border-muted: var(--main-3);
+    --color-disabled: var(--grey-6);
+
+    /* Shadows */
+    --shadow-main: oklch(from var(--main-7) l c h / 24%);
+    --shadow-light: oklch(from var(--main-5) l c h / 24%);
+    --shadow-flat: var(--main-2);
+    --shadow-flat-light: var(--main-1);
+
+    /* Badges */
+    --badge-primary: var(--main-6);
+    --badge-primary-text: var(--main-1);
+    --badge-primary-soft: var(--main-2);
+    --badge-primary-soft-text: var(--main-9);
+
+    --badge-secondary: var(--neutral-9);
+    --badge-secondary-text: var(--neutral-1);
+    --badge-secondary-soft: var(--neutral-2);
+    --badge-secondary-soft-text: var(--neutral-7);
+
+    /* Buttons */
+    --button-default: var(--main-5);
+    --button-default-text: var(--main-on-5);
+    --button-hover: var(--main-7);
+    --button-focus: var(--main-8);
+    --button-fab: var(--grey-3);
+
+    /* Burger menu */
+    --burger-bun-top: var(--neutral-5);
+    --burger-bun-top-active: var(--main-5);
+    --burger-bun-mid: var(--neutral-6);
+    --burger-bun-mid-active: var(--main-6);
+    --burger-bun-bot: var(--neutral-7);
+    --burger-bun-bot-active: var(--main-7);
+
+    /* Cards */
+    --card-neutral: var(--neutral-1);
+    --card-price: var(--main-1);
+    --card-skill: var(--white);
+
+    /* Links */
+    --link-primary-default: var(--main-5);
+    --link-primary-hover: var(--main-7);
+    --link-primary-focus: var(--main-9);
+
+    --link-accent-default: var(--accent-5);
+    --link-accent-hover: var(--accent-7);
+    --link-accent-focus: var(--accent-9);
+
+    --link-neutral-default: var(--neutral-7);
+    --link-neutral-hover: var(--neutral-5);
+    --link-neutral-focus: var(--neutral-5);
+
+    /* Illustration */
+    --illustration-hearts: var(--lilac-5);
+    --illustration-circle-big: var(--main-3);
+    --illustration-circle-small: var(--accent-3);
+    --illustration-button-bg: var(--accent-5);
+    --illustration-button-text: var(--accent-1);
+    --illustration-button-shadow: var(--grey-8);
+    --illustration-shape-bg-main7: var(--main-7);
+    --illustration-shape-bg-main3: var(--main-3);
+    --illustration-shape-bg-main1: var(--main-1);
+    --illustration-shape-lines-main7: var(--white);
+    --illustration-shape-lines-main3: var(--white);
+    --illustration-shape-lines-main1: var(--main-3);
+    --illustration-web-body: var(--grey-1);
+    --illustration-web-head: var(--grey-3);
+    --illustration-web-dots: var(--grey-2);
+    --illustration-web-block: var(--grey-2);
+    --illustration-web-code: var(--grey-4);
+    --illustration-nika-main: var(--main-5);
+    --illustration-nika-accent: var(--peach-5);
+    --illustration-nika-accent-shadow: oklch(from var(--peach-6) l c h / 60%);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --primary: var(--peach-3);
+    --accent: var(--accent-3);
+    --background: var(--neutral-8);
+    --foreground: var(--neutral-7);
+    --surface-0: oklch(0 0 0);
+    --surface-1: oklch(0.29 0.01 300);
+    --surface-2: oklch(0.29 0 0 / 85%);
+
+    --color-text: var(--grey-3);
+    --color-headline: var(--grey-2);
+    --color-border: var(--neutral-7);
+    --color-border-muted: var(--neutral-2);
+    --color-disabled: var(--grey-6);
+
+    /* Shadows */
+    --shadow-main: oklch(from var(--peach-3) l c h / 32%);
+    --shadow-light: oklch(from var(--grey-5) l c h / 50%);
+    --shadow-flat: var(--neutral-5);
+    --shadow-flat-light: var(--neutral-8);
+
+    /* Badges */
+    --badge-primary: var(--main-6);
+    --badge-primary-text: var(--main-1);
+    --badge-primary-soft: var(--main-2);
+    --badge-primary-soft-text: var(--main-9);
+
+    --badge-secondary: var(--accent-9);
+    --badge-secondary-text: var(--accent-1);
+    --badge-secondary-soft: var(--accent-2);
+    --badge-secondary-soft-text: var(--accent-9);
+
+    /* Buttons */
+    --button-default: var(--grey-2);
+    --button-default-text: var(--neutral-9);
+    --button-hover: var(--peach-3);
+    --button-focus: var(--peach-4);
+    --button-fab: var(--grey-7);
+
+    /* Burger menu */
+    --burger-bun-top: var(--neutral-4);
+    --burger-bun-top-active: var(--peach-4);
+    --burger-bun-mid: var(--neutral-3);
+    --burger-bun-mid-active: var(--peach-3);
+    --burger-bun-bot: var(--neutral-2);
+    --burger-bun-bot-active: var(--peach-2);
+
+    /* Cards */
+    --card-neutral: var(--neutral-9);
+    --card-price: var(--neutral-9);
+    --card-skill: var(--neutral-9);
+
+    /* Links */
+    --link-primary-default: var(--peach-3);
+    --link-primary-hover: var(--peach-2);
+    --link-primary-focus: var(--peach-4);
+
+    --link-accent-default: var(--accent-3);
+    --link-accent-hover: var(--accent-2);
+    --link-accent-focus: var(--accent-4);
+
+    --link-neutral-default: var(--grey-1);
+    --link-neutral-hover: var(--grey-2);
+    --link-neutral-focus: var(--grey-2);
+
+    /* Illustration */
+    --illustration-hearts: var(--lilac-5);
+    --illustration-circle-big: var(--neutral-5);
+    --illustration-circle-small: var(--grey-3);
+    --illustration-button-bg: var(--accent-2);
+    --illustration-button-text: var(--neutral-7);
+    --illustration-button-shadow: var(--grey-2);
+    --illustration-shape-bg-main7: var(--neutral-7);
+    --illustration-shape-bg-main3: var(--neutral-5);
+    --illustration-shape-bg-main1: var(--grey-8);
+    --illustration-shape-lines-main7: var(--neutral-9);
+    --illustration-shape-lines-main3: var(--neutral-9);
+    --illustration-shape-lines-main1: var(--neutral-5);
+    --illustration-web-body: var(--grey-9);
+    --illustration-web-head: var(--grey-7);
+    --illustration-web-dots: var(--grey-8);
+    --illustration-web-block: var(--grey-8);
+    --illustration-web-code: var(--grey-6);
+    --illustration-nika-main: var(--main-5);
+    --illustration-nika-accent: "#F38F80";
+    --illustration-nika-accent-shadow: oklch(from var(--peach-6) l c h / 60%);
+}

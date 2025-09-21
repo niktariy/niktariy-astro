@@ -1,0 +1,30 @@
+---
+import BaseCard from "./UI/BaseCard.astro";
+import highlights from "../data/highlights.ts";
+---
+
+<style>
+    .highlights {
+        --gap: 1rem;
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--gap);
+    }
+    .highlights__item {
+        flex-basis: calc(50% - calc(var(--gap) / 2));
+        flex-grow: 1;
+    }
+</style>
+<ul class="highlights">
+    {
+        highlights.map((highlight) => (
+            <li class="highlights__item">
+                <BaseCard>
+                    <h5>{highlight.split(" ")[0]}</h5>
+                    <span>{highlight.split(" ").slice(1).join(" ")}</span>
+                </BaseCard>
+            </li>
+        ))
+    }
+</ul>

@@ -1,0 +1,76 @@
+---
+import about from "../data/about.ts";
+import skills from "../data/skills.json";
+
+import MainLayout from "../layout/MainLayout.astro";
+import HeroSectionCentered, {
+    type IHeroAction,
+} from "../components/HeroSectionCentered.astro";
+import AboutSection from "../components/AboutSection.astro";
+
+import meImage from "../assets/me_avatar.png";
+import Typography from "../components/Typography.astro";
+import SkillSection from "../components/SkillSection.astro";
+
+const heroActions: IHeroAction[] = [
+    {
+        label: "Глянуть работы",
+        link: "/projects",
+        variant: "solid",
+    },
+    {
+        label: "Обсудить проект",
+        link: "/contact",
+        variant: "outline",
+    },
+];
+
+const heroContent = {
+    titlePrefix: about.keywords,
+    description: about.work_summary,
+    actions: heroActions,
+};
+
+const aboutContent = {
+    title: "Обо мне",
+    description: about.description,
+    person: { ...about },
+};
+
+const skillsContent = {
+    title: "Что у меня в арсенале?",
+    description: "Кроме крепкой психики и запаса кофе",
+    skillCategories: skills.categories,
+};
+---
+
+<MainLayout>
+    <HeroSectionCentered
+        title="Фронтенд-разработчик с дизайнерской душой"
+        description={heroContent.description}
+        actions={heroContent.actions}
+    >
+        <Typography
+            as="span"
+            appearance="small"
+            color="primary"
+            weight="400"
+            font="mono"
+            class="hero-prefix"
+            slot="before-title"
+        >
+            {heroContent.titlePrefix}
+        </Typography>
+    </HeroSectionCentered>
+    <AboutSection
+        photo={meImage}
+        title={aboutContent.title}
+        description={aboutContent.description}
+        person={aboutContent.person}
+    />
+    <SkillSection
+        title={skillsContent.title}
+        description={skillsContent.description}
+        skillCategories={skillsContent.skillCategories}
+    />
+</MainLayout>

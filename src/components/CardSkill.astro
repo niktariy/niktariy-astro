@@ -1,0 +1,19 @@
+---
+import { Icon, type IconNode } from "@lucide/astro";
+import BaseCard from "./UI/BaseCard.astro";
+
+interface Props {
+    icon: IconNode | string;
+    title: string;
+    description: string;
+}
+const { icon, title, description } = Astro.props;
+---
+
+<BaseCard outlined={true} hasDescription>
+    <div>
+        <!-- <Icon iconNode={icon} /> -->
+        <h4>{title}</h4>
+    </div>
+    <Fragment slot="description" set:html={description} />
+</BaseCard>

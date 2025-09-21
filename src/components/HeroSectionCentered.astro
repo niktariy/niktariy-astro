@@ -1,0 +1,160 @@
+---
+import { Image, Picture } from "astro:assets";
+import Button, { type ButtonVariant } from "./UI/Button.astro";
+import heroImage from "../assets/pusheen_prog.png";
+import heroImage1 from "../assets/pusheen_prog_play.gif";
+import heroImage1w from "../assets/pusheen_prog_play.webp";
+import heroImage2 from "../assets/pusheen_prog_rest.gif";
+import heroImage2w from "../assets/pusheen_prog_rest.webp";
+
+export interface IHeroAction {
+    label: string;
+    link: string;
+    variant: ButtonVariant;
+}
+
+interface Props {
+    title: string;
+    description: string[];
+    actions: IHeroAction[];
+}
+const { title, description, actions } = Astro.props;
+---
+
+<style>
+    .hero {
+        min-height: 540px;
+        padding-block: 10vh;
+
+        @media (width > 900px) {
+            height: 80vh;
+        }
+    }
+
+    .hero__container {
+        display: grid;
+        grid-template-rows: auto auto;
+        height: 100%;
+        @media (width > 900px) {
+            grid-template-columns: 0.4fr 2fr 0.3fr;
+        }
+    }
+
+    .hero__content,
+    .hero__header,
+    .hero__title {
+        display: flex;
+        flex-direction: column;
+    }
+    .hero__content {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 3rem;
+        grid-column: 2 / 3;
+        grid-row: 1 / -1;
+        /*max-width: 700px;*/
+    }
+
+    .hero__header {
+        gap: 1.5rem;
+    }
+    .hero__actions {
+        justify-content: center;
+        gap: 1.5rem;
+        width: 100%;
+
+    }
+    /*.decor-img {
+        display: none;
+    }
+
+    @media (width > 900px) {
+        .decor-img {
+            display: block;
+            /*position: absolute;*/
+            opacity: 0.9;
+            /*max-width: calc(calc(var(--content-max-w) - 700px) / 3);*/
+            min-width: 160px;
+            width: auto;
+            scale: 0.8;
+            align-self: center;
+
+            :where(img) {
+                width: 100%;
+                height: auto;
+            }
+        }
+        .decor-img:where(.left) {
+            grid-column-start: 1;
+            right: 100%;
+            transform: translate(10%, -10%) scale(1.1);
+        }
+        .decor-img:where(.right) {
+            grid-column-start: 3;
+            left: 100%;
+        }
+        .decor-img:where(.top) {
+            grid-row-start: 1 / -1;
+        }
+        .decor-img:where(.bot) {
+            grid-row-end: -1;
+        }
+    }*/
+</style>
+<section class="hero section">
+    <div class="hero__container container">
+        <div class="hero__content">
+            <header class="hero__header">
+                <h1 class="hero__title">
+                    <slot name="before-title" />
+                    {title}
+                </h1>
+                <div>
+                    {description.map((item) => <p>{item}</p>)}
+                </div>
+            </header>
+            {
+                actions.length && (
+                    <div class="hero__actions btn-group">
+                        {actions.map((action: IHeroAction) => (
+                            <Button
+                                as="a"
+                                href={action.link}
+                                label={action.label}
+                                variant={action.variant}
+                            />
+                        ))}
+                    </div>
+                )
+            }
+        </div>
+        <!--
+        <div class="decor-img right bot">
+            <Picture
+                src={heroImage}
+                width={heroImage1.width / 2}
+                formats={["webp", "png"]}
+                alt=""
+            />
+        </div>
+
+        <div class="decor-img right top">
+            <Picture
+                src={heroImage1}
+                width={heroImage1.width / 2}
+                formats={["webp", "png"]}
+                alt=""
+            />
+        </div>
+
+        <div class="decor-img left">
+            <Picture
+                src={heroImage2}
+                width={heroImage2.width / 2}
+                formats={["webp", "png"]}
+                alt=""
+            />
+        </div> -->
+    </div>
+</section>

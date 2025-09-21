@@ -1,0 +1,99 @@
+---
+import { type HTMLAttributes } from "astro/types";
+interface Props
+    extends HTMLAttributes<"p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6"> {
+    variant?: "heading";
+    level?: 1 | 2 | 3 | 4 | 5 | 6;
+    as?: keyof HTMLElementTagNameMap;
+    appearance?: "caption" | "small";
+    color?: "primary" | "secondary" | "accent" | "muted";
+    font?: "decor" | "mono";
+    weight?:
+        | "100"
+        | "200"
+        | "300"
+        | "400"
+        | "500"
+        | "600"
+        | "700"
+        | "800"
+        | "900";
+}
+const {
+    variant,
+    level = 2,
+    as: Tag = "p",
+    appearance,
+    color,
+    font,
+    weight,
+    ...restProps
+} = Astro.props;
+let Element: keyof HTMLElementTagNameMap = Tag;
+
+if (variant === "heading") {
+    Element = `h${level}` as keyof HTMLElementTagNameMap;
+}
+---
+
+<style is:global lang="scss">
+    @use "sass:map";
+
+    $headings: (
+        1: var(--font-size-h1),
+        2: var(--font-size-h2),
+        3: var(--font-size-h3),
+        4: var(--font-size-h4),
+        5: var(--font-size-h5),
+        6: var(--font-size-h6),
+    );
+    $colors: (
+        "primary": var(--primary),
+        "secondary": var(--text-secondary),
+        "accent": var(--accent),
+        "muted": var(--color-disabled),
+    );
+    $fonts: (
+        "decor": var(--font-family-decor),
+        "mono": var(--theme-fonts-monospace),
+    );
+
+    @each $headingVariant, $size in $headings {
+        h#{$headingVariant} {
+            font-size: $size;
+        }
+    }
+    @each $colorVariant, $color in $colors {
+        .text-#{$colorVariant} {
+            color: $color;
+        }
+    }
+    @each $fontVariant, $family in $fonts {
+        .text-#{$fontVariant} {
+            font-family: $family;
+        }
+    }
+
+    .text-caption {
+        font-size: 0.75em;
+    }
+    .text-small {
+        font-size: 0.325em;
+    }
+
+    /*h1 {
+        font-size:;
+    }*/
+</style>
+<Element
+    {...restProps}
+    class:list={[
+        appearance && "text-" + appearance,
+        color && "text-" + color,
+        font && "text-" + font,
+        restProps.class,
+    ]}
+    style={{ fontWeight: weight }}
+>
+    <slot />
+</Element>

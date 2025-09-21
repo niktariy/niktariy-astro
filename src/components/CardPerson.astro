@@ -1,0 +1,190 @@
+---
+import { Image } from "astro:assets";
+import { type ProfilePreview } from "../data/about.ts";
+import type { BadgeVariantType, BadgeColorType } from "./UI/Badge.astro";
+
+import Badge from "./UI/Badge.astro";
+import BaseCard from "./UI/BaseCard.astro";
+import Typography from "./Typography.astro";
+
+interface Props {
+    photo: ImageMetadata;
+    data: ProfilePreview;
+    description?: string;
+}
+const { photo, data, description } = Astro.props;
+
+const { name, role, info, education } = data;
+
+const BADGE_VARIANTS: Record<number, BadgeVariantType> = {
+    0: "default",
+    1: "outline",
+    2: "default",
+};
+const BADGE_COLORS: Record<number, BadgeColorType> = {
+    0: "primary",
+    1: "primary",
+    2: "secondary",
+};
+---
+
+<style>
+    .card {
+        container: card-container / inline-size;
+        inline-size: 100%;
+        block-size: auto;
+    }
+    .card-header,
+    .card-headline {
+        display: flex;
+    }
+    .card-header {
+        align-items: center;
+        gap: 1em;
+        @container card-container (width < 300px) and (height < 400px) {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    .card-headline {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    /*.card-content {
+        gap: 1.25em;
+        @container card-container (width < 400px) {
+            flex-direction: column;
+        }
+    }*/
+
+    .person-img {
+        display: inline-flex;
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        min-width: 80px;
+        max-width: 110px;
+        padding: 6px;
+        border-radius: var(--radi-round);
+        background-color: var(--foreground);
+
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -6px;
+            left: -6px;
+            width: calc(100% + 12px);
+            height: calc(100% + 12px);
+            border-radius: inherit;
+            background: linear-gradient(
+                228.35deg,
+                var(--color-border-muted) 11.84%,
+                var(--color-border) 87.55%
+            );
+        }
+
+        :where(img) {
+            overflow: hidden;
+            border-radius: inherit;
+            box-shadow: 0 0 0 3.7px var(--card-bg);
+        }
+    }
+
+    .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+        padding: 0;
+        font-size: 0.875rem;
+    }
+    .info-list__item {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+    }
+</style>
+<BaseCard>
+    <header class="card-header">
+        {
+            photo ? (
+                <span class="person-img">
+                    <Image
+                        src={photo}
+                        alt=""
+                        width={photo.width / 3}
+                        densities={[1.5, 2, 3]}
+                    />
+                </span>
+            ) : (
+                name.substring(0, 1)
+            )
+        }
+        <div class="card-headline">
+            <Typography variant="heading" level={4}>{name}</Typography>
+            <Typography variant="heading" level={5} weight="400" color="muted"
+                >{role}</Typography
+            >
+        </div>
+    </header>
+
+    <Fragment name="person-info">
+        <ul class="info-list">
+            {
+                Object.entries(info).map(([key, value], index) => (
+                    <li class="info-list__item">
+                        <Typography
+                            variant="heading"
+                            level={6}
+                            weight="400"
+                            color="muted"
+                        >
+                            {key.charAt(0).toUpperCase() + key.slice(1)}
+                        </Typography>
+
+                        <Badge
+                            text={value}
+                            variant={BADGE_VARIANTS[index] || "outline"}
+                            color={BADGE_COLORS[index] || "primary"}
+                        />
+                    </li>
+                ))
+            }
+            <li>
+                <Typography
+                    variant="heading"
+                    level={6}
+                    weight="400"
+                    color="muted">Education</Typography
+                >
+                <ul class="education">
+                    {
+                        education.map((edu) => (
+                            <li>
+                                <p class="edu-name">
+                                    <abbr title={edu.institution.full}>
+                                        {edu.institution.abbr}
+                                    </abbr>
+                                </p>
+                                <p class="text-muted">{edu.location}</p>
+                                <p>
+                                    <strong>Специальность:&nbsp;</strong>
+                                    <abbr title={edu.specialty.full}>
+                                        {edu.specialty.abbr}
+                                    </abbr>
+                                </p>
+                                <p>
+                                    <strong>Квалификация:&nbsp;</strong>
+                                    {edu.degree}
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </li>
+        </ul>
+    </Fragment>
+</BaseCard>

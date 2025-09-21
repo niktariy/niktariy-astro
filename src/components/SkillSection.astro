@@ -1,0 +1,74 @@
+---
+import BaseSection from "./UI/BaseSection.astro";
+import CardSkill from "./CardSkill.astro";
+
+interface SkillItem {
+    title: string;
+    description: string;
+    icon: string;
+    large?: boolean;
+}
+interface SkillCategory {
+    key: string;
+    title: string;
+    items: SkillItem[];
+}
+interface Props {
+    title: string;
+    description: string;
+    skillCategories: SkillCategory[];
+}
+const { title, description, skillCategories } = Astro.props;
+---
+
+<style>
+    .category {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .skill-list {
+        display: grid;
+        gap: 2rem;
+        &:where(.half) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        &:where(:not(.half)) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        :where(.skill) .card {
+            --card-pad: clamp(1.5em, 5vmin, 2.5em);
+            --card-gap: clamp(1em, 4vmin, 2em);
+        }
+        @media (width > 1200px) {
+            :where(.skill.large) {
+                grid-column: auto/span 2;
+            }
+        }
+    }
+</style>
+<BaseSection id="skills" title={title} description={description} centeredTitle>
+    {
+        skillCategories.map((category) => (
+            <div class="category">
+                <h3>{category.title}</h3>
+                <ul
+                    class:list={[
+                        "skill-list",
+                        category.items.length < 5 && "half",
+                    ]}
+                >
+                    {category.items.map((item) => (
+                        <li class:list={["skill", item.large && "large"]}>
+                            <CardSkill
+                                icon={item.icon}
+                                title={item.title}
+                                description={item.description}
+                            />
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))
+    }
+</BaseSection>

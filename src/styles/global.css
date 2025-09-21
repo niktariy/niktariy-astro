@@ -1,0 +1,100 @@
+@import "_theme.css";
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    color-scheme: light dark;
+    color: var(--color-text);
+    background-color: var(--background);
+    font-family: var(--theme-fonts-default);
+    font-optical-sizing: auto;
+    font-smooth: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (width > 1200px) {
+        font-size: 1.125rem;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+main,
+section {
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-headline);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+blockquote,
+pre {
+    margin: 0;
+}
+
+p + p {
+    margin-block-start: 0.75em;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+pre,
+code {
+    font-family: var(--theme-fonts-monospace);
+}
+
+code:not(pre code) {
+    padding-inline: 0.25em;
+    background-color: var(--shadow-flat);
+    border-radius: var(--radi-xs);
+}
+
+::selection {
+    background-color: var(--primary);
+    color: var(--foreground);
+}
+
+/* utilities */
+.container {
+    max-width: var(--content-max-w, 1280px);
+    width: 96vw;
+    margin: 0 auto;
+    padding-inline: 1rem;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    @media (width < 900px) {
+        & > * {
+            flex: 1;
+            white-space: nowrap;
+        }
+    }
+}

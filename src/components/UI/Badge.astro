@@ -1,0 +1,52 @@
+---
+export type BadgeVariantType = "default" | "soft" | "outline";
+export type BadgeColorType = "primary" | "secondary";
+
+interface Props {
+    text: string;
+    variant?: BadgeVariantType;
+    color?: BadgeColorType;
+}
+const { text, variant = "default", color = "primary" } = Astro.props;
+---
+
+<style is:global>
+    .badge {
+        padding: 0.25em 0.75em;
+        font-size: 0.75rem;
+        font-family: var(--theme-fonts-monospace);
+        border-radius: var(--radi-sm);
+        background-color: var(--badge-bg);
+        color: var(--badge-text);
+    }
+    .default:where(.primary) {
+        --badge-bg: var(--badge-primary);
+        --badge-text: var(--badge-primary-text);
+    }
+    .default:where(.secondary) {
+        --badge-bg: var(--badge-secondary);
+        --badge-text: var(--badge-secondary-text);
+    }
+    .soft:where(.primary) {
+        --badge-bg: var(--badge-primary-soft);
+        --badge-text: var(--badge-primary-soft-text);
+    }
+    .soft:where(.secondary) {
+        --badge-bg: var(--badge-secondary-soft);
+        --badge-text: var(--badge-secondary-soft-text);
+    }
+    .outline {
+        box-shadow: 0 0 0 1px currentColor;
+    }
+    .outline:where(.primary) {
+        --badge-bg: var(--surface-1);
+        --badge-text: var(--badge-primary);
+    }
+    .outline:where(.secondary) {
+        --badge-bg: var(--surface-2);
+        --badge-text: var(--badge-secondary);
+    }
+</style>
+<span class:list={["badge", variant, color]}>
+    {text}
+</span>

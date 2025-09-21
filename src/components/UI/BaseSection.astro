@@ -1,0 +1,52 @@
+---
+const {
+    class: sectionClass,
+    centered,
+    centeredTitle,
+    id: sectionId,
+    title,
+    description,
+} = Astro.props;
+---
+
+<style lang="scss" is:global>
+    .section {
+        padding-block: 4vmax;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-block-end: 4rem;
+
+            &--centered {
+                align-items: center;
+            }
+        }
+
+        &__description {
+            font-size: 1.125rem;
+        }
+        &__content {
+        }
+    }
+</style>
+<section
+    class:list={["section", sectionClass, centered && "section--centered"]}
+    id={sectionId}
+>
+    <header
+        class="section__header container"
+        class:list={[
+            "section__header",
+            centeredTitle && "section__header--centered",
+            "container",
+        ]}
+    >
+        <h2>{title}</h2>
+        {description && <p class="section__description">{description}</p>}
+    </header>
+    <div class="section__content container">
+        <slot />
+    </div>
+</section>

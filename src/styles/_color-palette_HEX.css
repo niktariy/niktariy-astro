@@ -1,0 +1,105 @@
+:root {
+    /* main */
+    --main-9: #132076;
+    --main-8: #20318e;
+    --main-7: #3349b1;
+    --main-6: #4b65d3;
+    --main-5: #6786f6; /* 7478f8 ?? */
+    --main-4: #8ca6f9;
+    --main-3: #b7c7ff;
+    --main-2: #e2eaff;
+    --main-1: #f0f3fe;
+    --main-on-5: #ffffff; /* contrast ≈ 4.6 (AA) */
+    --main-on-5-alt: #f5f5f9; /* contrast ≈ 4.6 (AA) */
+    --main-on-3: #000000; /* contrast ≈ 7.5 (AAA) */
+
+    /* accent */
+    /*--accent-9: #004c64;
+    --accent-8: #006879;
+    --accent-7: #008f96;
+    --accent-6: #00b3ab;
+    --accent-5: #35d0bb;
+    --accent-4: #79decf;
+    --accent-3: #bcebe3;
+    --accent-2: #dafbf5;
+    --accent-1: #f0fffd;*/
+    --accent-1: #fff9e6;
+    --accent-2: #fef0c7;
+    --accent-3: #fde59d;
+    --accent-4: #fbd973;
+    --accent-5: #fad435;
+    --accent-6: #e1c020;
+    --accent-7: #c7a818;
+    --accent-8: #8c7400;
+    --accent-9: #4f4000;
+    --accent-on-5: #000000; /* contrast ≈ 7.1 (AAA) */
+    --accent-on-3: #000000; /* contrast ≈ 12+ (AAA) */
+
+    /* neutral */
+    --neutral-9: #100e2d;
+    --neutral-8: #232043;
+    --neutral-7: #302c4f;
+    --neutral-6: #403b6d;
+    --neutral-5: #57508f;
+    --neutral-4: #857dbb;
+    --neutral-3: #aaa2dd;
+    --neutral-2: #cfc8f3;
+    --neutral-1: #edebff;
+    --neutral-on-5: #ffffff; /* contrast ≈ 5.2 (AA) */
+    --neutral-on-3: #000000; /* contrast ≈ 8.1 (AAA) */
+
+    /* grey */
+    --grey-9: #191821;
+    --grey-8: #2d2c35;
+    --grey-7: #403f48;
+    --grey-6: #67666f;
+    --grey-5: #a4a3ac;
+    --grey-4: #c7c7c7;
+    --grey-3: #e3e3e3;
+    --grey-2: #f1f1f1;
+    --grey-1: #fcfcfc;
+    --grey-on-5: #000000; /* contrast ≈ 6.8 (AAA) */
+    --grey-on-3: #000000; /* contrast ≈ 13+ (AAA) */
+
+    /* peach */
+    --peach-9: #7a152c;
+    --peach-8: #932333;
+    --peach-7: #b7373f;
+    --peach-6: #db5250;
+    --peach-5: #ff7c6e;
+    --peach-4: #ffa592;
+    --peach-3: #ffbea8;
+    --peach-2: #ffd8c5;
+    --peach-1: #ffeee2;
+    --peach-on-5: #000000; /* contrast ≈ 7.0 (AAA) */
+    --peach-on-3: #000000; /* contrast ≈ 10.9 (AAA) */
+
+    /* pink */
+    --pink-9: #791459;
+    --pink-8: #922264;
+    --pink-7: #b63675;
+    --pink-6: #d94e85;
+    --pink-5: #fd6c97;
+    --pink-4: #fd90b3;
+    --pink-3: #fea6c3;
+    --pink-2: #ffc7da;
+    --pink-1: #feebf2;
+    --pink-on-5: #000000; /* contrast ≈ 7.2 (AAA) */
+    --pink-on-3: #000000; /* contrast ≈ 11+ (AAA) */
+
+    /* lilac */
+    --lilac-9: #3a1b7a;
+    --lilac-8: #542d93;
+    --lilac-7: #7848b7;
+    --lilac-6: #a069db;
+    --lilac-5: #cc90ff;
+    --lilac-4: #ddabff;
+    --lilac-3: #e7bcff;
+    --lilac-2: #f1d2ff;
+    --lilac-1: #f9e8ff;
+    --lilac-on-5: #000000; /* contrast ≈ 7.5 (AAA) */
+    --lilac-on-3: #000000; /* contrast ≈ 10.4 (AAA) */
+
+    /* base */
+    --base-white: #ffffff;
+}

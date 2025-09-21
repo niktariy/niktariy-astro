@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+// import Head from "./Head.astro";
+import { Font } from "astro:assets";
+const { ...props } = Astro.props;
+---
+
+<Font cssVariable="--theme-fonts-default" preload />
+<Font cssVariable="--theme-fonts-monospace" preload />
+
+<html data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+    </head>
+    <body>
+        <button id="theme-toggle">Toggle Theme</button>
+        <main>
+            <slot />
+        </main>
+        <script src="../scripts/theme-control.ts"></script>
+    </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import { Code } from "astro:components";
+import { type ProfilePreview } from "../data/about.ts";
+import BaseSection from "./UI/BaseSection.astro";
+import CardPerson from "./CardPerson.astro";
+import Hightlights from "./Hightlights.astro";
+
+interface Props {
+    photo: ImageMetadata;
+    title: string;
+    description: string[];
+    person: ProfilePreview;
+}
+
+const { photo, title, description, person } = Astro.props;
+
+const approach = `
+// My approach
+const philosophy = {
+  userExperience: 'first',
+  code: 'semantic & clean',
+  design: 'pixel-perfect'
+}`;
+---
+
+<style>
+    .about-container {
+        container: about-container / inline-size;
+    }
+    .about-content {
+        display: grid;
+        gap: 4rem;
+        @container about-container (width < 900px) {
+            flex-direction: column;
+        }
+    }
+    .about-block {
+        padding: 3rem;
+        background-color: var(--surface-0);
+    }
+
+    .code-block {
+        padding: 1.5em 1em;
+        border-radius: var(--radi-sm);
+        font-size: 0.875rem;
+    }
+</style>
+<BaseSection title={title}>
+    <div class="about-container">
+        <div class="about-content">
+            <div class="about-block">
+                {description.map((item) => <p>{item}</p>)}
+
+                <Hightlights />
+            </div>
+            <div class="card-block">
+                <CardPerson photo={photo} data={person} />
+            </div>
+            <Code
+                code={approach.trim()}
+                class="code-block"
+                lang="js"
+                theme="min-light"
+            />
+        </div>
+    </div>
+</BaseSection>

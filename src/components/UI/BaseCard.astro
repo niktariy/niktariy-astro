@@ -1,0 +1,82 @@
+---
+import { type HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div" | "article" | "a"> {
+    gap?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+    as?: keyof HTMLElementTagNameMap;
+    outlined?: boolean;
+    rounded?: boolean;
+    hasDescription?: boolean;
+}
+
+const {
+    class: className = "",
+    as: Tag = "div",
+    outlined,
+    rounded,
+    hasDescription,
+    ...restProps
+} = Astro.props;
+---
+
+<style lang="scss" is:global>
+    .card {
+        --card-flex-dir: column;
+        --card-gap: 1em;
+        --card-w: auto;
+        --card-br: 0;
+        --card-bg: var(--surface-1);
+        --card-pad: 1.25rem;
+        --card-fs: 1rem;
+
+        position: relative;
+        display: flex;
+        flex-direction: var(--card-flex-dir);
+        justify-content: space-between;
+        gap: var(--card-gap);
+        width: var(--card-w);
+        height: 100%;
+        padding: var(--card-pad);
+        font-size: var(--card-fs);
+        background: var(--card-bg);
+        border-radius: var(--card-br);
+        box-shadow: var(--card-bxshdw, none);
+
+        &--outlined {
+            --card-bxshdw: inset 0 0 0 2px var(--color-border);
+        }
+        &--rounded {
+            --card-br: var(--radi-md);
+        }
+
+        &__description {
+            line-height: 1.4;
+            :where(strong) {
+                font-weight: 600;
+            }
+            :where(code) {
+                font-size: 0.9em;
+            }
+        }
+    }
+</style>
+
+<Tag
+    class:list={[
+        "card",
+        rounded && "card--rounded",
+        outlined && "card--outlined",
+        className,
+    ]}
+    {...restProps}
+>
+    <slot />
+
+    {
+        hasDescription && (
+            <div class="card__description">
+                <slot name="description" />
+            </div>
+        )
+    }
+</Tag>

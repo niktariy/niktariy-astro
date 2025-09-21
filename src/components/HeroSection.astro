@@ -1,0 +1,94 @@
+---
+import { Image, Picture } from "astro:assets";
+import Button, { type ButtonVariant } from "./UI/Button.astro";
+import heroImage from "../assets/pusheen_prog.png";
+import heroImage1 from "../assets/pusheen_prog_play.gif";
+import heroImage1w from "../assets/pusheen_prog_play.webp";
+import heroImage2 from "../assets/pusheen_prog_rest.gif";
+import heroImage2w from "../assets/pusheen_prog_rest.webp";
+
+export interface IHeroAction {
+    label: string;
+    link: string;
+    variant: ButtonVariant;
+}
+
+interface Props {
+    title: string;
+    description: string[];
+    actions: IHeroAction[];
+}
+const { title, description, actions } = Astro.props;
+---
+
+<style lang="scss">
+    .hero {
+        min-height: 75dvh;
+        padding-block: 10vh;
+    }
+    .hero__container {
+        display: grid;
+        gap: 2dvh 5vmax;
+        grid-template-areas: "header" "pic" "actions";
+
+        @media (width > 900px) {
+            grid-template-columns: 1fr 0.625fr;
+            grid-template-rows: auto 1fr;
+            grid-template-areas: "header pic" "actions pic";
+        }
+    }
+    .hero__header,
+    .hero__title {
+        display: flex;
+        flex-direction: column;
+    }
+    .hero__header {
+        grid-area: header;
+        gap: 1.5rem;
+    }
+    .hero__actions {
+        grid-area: actions;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    .hero__pic {
+        grid-area: pic;
+    }
+</style>
+<section class="hero section">
+    <div class="hero__container container">
+        <header class="hero__header">
+            <h1 class="hero__title">
+                <slot name="before-title" />
+                {title}
+                <slot name="after-title" />
+            </h1>
+            <div>
+                {description.map((item) => <p>{item}</p>)}
+            </div>
+        </header>
+        {
+            actions.length && (
+                <div class="hero__actions">
+                    {actions.map((action: IHeroAction) => (
+                        <Button
+                            as="a"
+                            href={action.link}
+                            label={action.label}
+                            variant={action.variant}
+                        />
+                    ))}
+                </div>
+            )
+        }
+        <div class="hero__pic">
+            <Picture
+                src={heroImage}
+                width={heroImage.width / 4}
+                formats={["webp", "png"]}
+                alt=""
+            />
+        </div>
+    </div>
+</section>

@@ -1,0 +1,82 @@
+---
+import MainLayout from "../../layout/MainLayout.astro";
+import Button from "../../components/UI/Button.astro";
+import Badge from "../../components/UI/Badge.astro";
+import BaseCard from "../../components/UI/BaseCard.astro";
+const response = await fetch("https://api.github.com/users/niktariy/repos");
+const data = await response.json();
+
+const removeHypness = (s: string) => s.split("-").join(" ");
+const capitalize = (s: string) =>
+    s.replace(/\b[a-z]/g, (w: string) => w.toUpperCase());
+---
+
+<style>
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+    .card {
+        height: 100%;
+    }
+    .btn-group {
+        margin-top: auto;
+    }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25em;
+    }
+</style>
+<MainLayout>
+    <div class="container">
+        <ul class="projects">
+            {
+                data.map((project) => (
+                    <li>
+                        <BaseCard>
+                            <h3>{removeHypness(project.name)}</h3>
+
+                            {project.description && (
+                                <p>{project.description}</p>
+                            )}
+                            {project.topics && (
+                                <div class="tags">
+                                    {project.topics.map((topic: string) => {
+                                        const text = capitalize(
+                                            removeHypness(topic),
+                                        );
+                                        return (
+                                            <Badge text={text} variant="soft" />
+                                        );
+                                    })}
+                                </div>
+                            )}
+                            <div class="btn-group">
+                                {project.homepage && (
+                                    <Button
+                                        size="small"
+                                        as="a"
+                                        href={project.homepage}
+                                        target="_blank"
+                                        label="View Live"
+                                    />
+                                )}
+
+                                <Button
+                                    variant="outline"
+                                    size="small"
+                                    as="a"
+                                    href={project.html_url}
+                                    target="_blank"
+                                    label="Source Code"
+                                />
+                            </div>
+                        </BaseCard>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</MainLayout>
